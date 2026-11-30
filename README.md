@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# studentchat-landing
 
-## Getting Started
+Marketing page for **StudentChat**, the iMessage bot for students in Norway
+(backend: [EliasSlettemark/studentchat.ai](https://github.com/EliasSlettemark/studentchat.ai)).
+Norwegian Bokmål, one page, waitlist first.
 
-First, run the development server:
+Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · shadcn/ui · TypeScript · pnpm.
+Hero background: asciicn **Glacier lagoon** (WebGL2 glyph renderer, source in
+`lib/ascii/` and `components/asciicn/`). Motion: `motion` springs, following the
+apple-design skill in `.agents/skills/apple-design/`.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm lint
+pnpm build && pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Node 20+ and pnpm 10 (`corepack enable` gives you pnpm).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where |
+| --- | --- |
+| Page sections | `app/page.tsx` |
+| All copy for the chat threads + FAQ | `lib/content.ts` (curriculum text is real Grep data, see `docs/grep-source.md`) |
+| iPhone 18 Pro mockup (HTML/CSS/SVG) | `components/site/iphone.tsx` + "iPhone 18 Pro" block in `app/globals.css` |
+| Hero thread playback | `components/site/hero-phone.tsx` |
+| Scroll-driven conversation | `components/site/story.tsx` |
+| Waitlist form | `components/site/waitlist-form.tsx` |
+| Waitlist API (stub) | `app/api/waitlist/route.ts`, schema in `lib/waitlist.ts` |
+| Phone number switch | `lib/config.ts` |
+| Hero background | `components/site/hero-background.tsx` |
+| Screenshots | `docs/screenshots/` |
 
-## Learn More
+## The phone number (not public yet)
 
-To learn more about Next.js, take a look at the following resources:
+The number is **never in the code**. It is read from one env var in `lib/config.ts`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+NEXT_PUBLIC_STUDENTCHAT_NUMBER="+47 xxx xx xxx"
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+While it is empty (the default, see `.env.example`), every call to action is the
+waitlist. Set it in `.env.local` or in Vercel → Project → Settings → Environment
+Variables and redeploy, and the waitlist forms turn into a "Tekst StudentChat"
+button (`sms:` link, opens iMessage).
 
-## Deploy on Vercel
+## The waitlist (stub, stores nothing)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`POST /api/waitlist` with `{ "contact": "<email or Norwegian mobile>" }`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `200 {"ok":true,"kind":"email"|"phone","stored":false}` for a valid email or a Norwegian
+  mobile (`4xxxxxxx` / `9xxxxxxx`, optional `+47`/`0047`, spaces allowed)
+- `400 {"ok":false,"error":"…"}` otherwise (message is Norwegian and shown inline)
+
+Nothing is saved yet. To make it real, replace the `TODO(storage)` in
+`app/api/waitlist/route.ts`. Suggested: a Postgres (Neon) or Upstash Redis store from
+the Vercel Marketplace, one table `waitlist(value text unique, kind text, created_at
+timestamptz default now())`. Keep only the contact itself; most users are under 18, so
+don't log IPs or user agents, and update the Personvern text on the page if you store
+anything else.
+
+```bash
+curl -i -X POST localhost:3000/api/waitlist -H 'content-type: application/json' -d '{"contact":"ola@example.no"}'
+```
+
+## Updating the asciicn engine
+
+`lib/ascii/` and `components/asciicn/` are vendored from the shadcn registry. ESLint's
+React Compiler rules are switched off for those folders only (`eslint.config.mjs`) so
+they stay byte-for-byte re-installable:
+
+```bash
+rm -rf lib/ascii
+npx shadcn@latest add https://asciicn.dev/r/glacier-lagoon.json   # answer "no" to overwriting lib/utils.ts
+```

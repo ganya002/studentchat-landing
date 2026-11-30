@@ -1,0 +1,16 @@
+lg-1024 eyebrow rgb(214,214,224) min 4.79 p1 7.76 p5 12.42 median 13.80
+lg-1024 headline rgb(250,250,250) min 6.47 p1 10.26 p5 15.65 median 19.09
+lg-1024 body rgb(208,208,220) min 5.62 p1 9.71 p5 11.05 median 13.09
+lg-1024 note rgb(200,200,212) min 5.37 p1 7.54 p5 10.47 median 12.07
+desktop eyebrow rgb(214,214,224) min 9.09 p1 11.37 p5 13.08 median 13.82
+desktop headline rgb(250,250,250) min 12.37 p1 15.18 p5 16.74 median 19.17
+desktop body rgb(208,208,220) min 8.10 p1 9.85 p5 11.17 median 13.09
+desktop note rgb(200,200,212) min 7.66 p1 9.01 p5 10.82 median 12.07
+mobile eyebrow rgb(214,214,224) min 13.03 p1 13.37 p5 13.68 median 13.88
+mobile headline rgb(250,250,250) min 16.77 p1 18.22 p5 18.79 median 19.17
+mobile body rgb(208,208,220) min 7.89 p1 9.25 p5 10.68 median 13.09
+mobile note rgb(200,200,212) min 6.14 p1 7.27 p5 8.69 median 12.02
+desktop-reduced eyebrow rgb(214,214,224) min 9.09 p1 11.45 p5 13.09 median 13.82
+desktop-reduced headline rgb(250,250,250) min 12.23 p1 15.18 p5 16.75 median 19.17
+desktop-reduced body rgb(208,208,220) min 8.10 p1 9.85 p5 11.17 median 13.09
+desktop-reduced note rgb(200,200,212) min 7.77 p1 9.38 p5 10.82 median 12.07
