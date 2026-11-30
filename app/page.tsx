@@ -103,7 +103,7 @@ export default function Home() {
               </p>
               <h2 className="mt-16 font-mono text-[13px] text-[#c8c8d4]">Personvern</h2>
               <p className="mt-6 max-w-[26rem] text-[17px] leading-[1.6] text-[#c4c4d0]">
-                For ventelista lagrer vi bare e-posten eller nummeret ditt, og bare for å si fra når det er din tur. Vi selger ingenting til noen.
+                Vi lagrer e-posten eller nummeret du skriver inn, og når du skrev deg på. Ikke IP-adresse eller noe annet. Det brukes bare til å sende deg nummeret, og vi gir det ikke videre.
               </p>
             </div>
             <div className="lg:col-span-7 lg:col-start-6">

@@ -34,7 +34,9 @@ export function WaitlistForm({ id, className }: { id?: string; className?: strin
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const contact = String(new FormData(event.currentTarget).get("contact") ?? "");
+    const form = new FormData(event.currentTarget);
+    const contact = String(form.get("contact") ?? "");
+    const website = String(form.get("website") ?? "");
     const local = waitlistSchema.safeParse({ contact });
     if (!local.success) {
       setState({ status: "error", message: local.error.issues[0]?.message ?? "Prøv igjen." });
@@ -45,7 +47,7 @@ export function WaitlistForm({ id, className }: { id?: string; className?: strin
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ contact }),
+        body: JSON.stringify({ contact, website }),
       });
       const data: { ok: boolean; error?: string } = await res.json();
       if (!res.ok || !data.ok) {
@@ -88,6 +90,8 @@ export function WaitlistForm({ id, className }: { id?: string; className?: strin
             noValidate
             className="w-full"
           >
+            {/* Honeypot: hidden from people and screen readers, bots tend to fill it in. */}
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
             <label htmlFor={inputId} className="sr-only">
               E-post eller mobilnummer
             </label>

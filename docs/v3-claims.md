@@ -23,7 +23,7 @@ Repo = github.com/EliasSlettemark/studentchat.ai (clone in /workspace/studentcha
 | FAQ «Resten svarer språkmodellen selv, og den kan ta feil» | `imessage-agent.ts` model openai/gpt-4.1 answers anything no tool covers |
 | FAQ «alle LK20-læreplaner ligger der» | Udir Grep has every LK20 læreplan |
 | «alle elever i Norge», «gratis å starte» (FAQ) | Gabby's brief |
-| Personvern line | Waitlist stub stores nothing yet (app/api/waitlist/route.ts TODO(storage)); copy describes the intended use |
+| Personvern: «Vi lagrer e-posten eller nummeret … og når du skrev deg på. Ikke IP-adresse …» | lib/waitlist-store.ts stores kind, contact, createdAt only; route.ts logs no contact; rate limiter keeps a salted IP hash in memory only |
 
 Not on the page on purpose:
 - Composio (`src/tools/composio.ts`): toolkits depend on connected accounts, so nothing specific can be named. If timeplan/kalender runs through it, tell me which toolkit and I'll add a row.

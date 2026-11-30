@@ -30,7 +30,7 @@ Node 20+ and pnpm 10 (`corepack enable` gives you pnpm).
 | Hero thread playback | `components/site/hero-phone.tsx` |
 | Scroll-driven conversation | `components/site/story.tsx` |
 | Waitlist form | `components/site/waitlist-form.tsx` |
-| Waitlist API (stub) | `app/api/waitlist/route.ts`, schema in `lib/waitlist.ts` |
+| Waitlist API | `app/api/waitlist/route.ts`, schema in `lib/waitlist.ts`, storage in `lib/waitlist-store.ts` |
 | Phone number switch | `lib/config.ts` |
 | Hero background | `components/site/hero-background.tsx` |
 | Screenshots | `docs/screenshots/` |
@@ -48,20 +48,16 @@ waitlist. Set it in `.env.local` or in Vercel → Project → Settings → Envir
 Variables and redeploy, and the waitlist forms turn into a "Tekst StudentChat"
 button (`sms:` link, opens iMessage).
 
-## The waitlist (stub, stores nothing)
+## The waitlist API
 
 `POST /api/waitlist` with `{ "contact": "<email or Norwegian mobile>" }`
 
-- `200 {"ok":true,"kind":"email"|"phone","stored":false}` for a valid email or a Norwegian
-  mobile (`4xxxxxxx` / `9xxxxxxx`, optional `+47`/`0047`, spaces allowed)
-- `400 {"ok":false,"error":"…"}` otherwise (message is Norwegian and shown inline)
+- `200 {"ok":true}` for a valid email or Norwegian mobile (`4xxxxxxx` / `9xxxxxxx`, optional `+47`/`0047`,
+  spaces allowed), also when the contact is already on the list
+- `400 {"ok":false,"error":"…"}` for invalid input, `429` when rate limited, `500` if the store fails
+  (messages are Norwegian and shown inline)
 
-Nothing is saved yet. To make it real, replace the `TODO(storage)` in
-`app/api/waitlist/route.ts`. Suggested: a Postgres (Neon) or Upstash Redis store from
-the Vercel Marketplace, one table `waitlist(value text unique, kind text, created_at
-timestamptz default now())`. Keep only the contact itself; most users are under 18, so
-don't log IPs or user agents, and update the Personvern text on the page if you store
-anything else.
+Storage details are under "Waitlist storage" below.
 
 ```bash
 curl -i -X POST localhost:3000/api/waitlist -H 'content-type: application/json' -d '{"contact":"ola@example.no"}'
@@ -93,3 +89,19 @@ npx shadcn@latest add https://asciicn.dev/r/glacier-lagoon.json   # answer "no" 
 - IBM Plex Sans (variable, wdth + wght): display at `font-stretch: 80%` (`font-display` utility), body at 100%. The only preloaded font.
 - IBM Plex Mono for labels and the glyph atlas (not preloaded).
 - Favicons come from one 8×8 dot grid: `python3 scripts/make-icons.py` writes `app/icon.svg`, `app/favicon.ico` (16/32/48, the 16px frame drawn pixel by pixel) and `app/apple-icon.png`.
+
+## Waitlist storage
+Signups go to the private Vercel Blob store **studentchat-waitlist** (region arn1, Stockholm) on the
+"Gabbo's projects" team, connected to this project. Free on Hobby within the limits (1 GB, 2,000 uploads/lists
+a month); Vercel stops Blob instead of billing if a limit is hit.
+
+- One file per contact: `waitlist/<sha256(contact)>.json` with `kind`, `contact`, `createdAt`. Same contact,
+  same path, and Blob won't overwrite, so repeats are ignored.
+- Server-side checks in `app/api/waitlist/route.ts`: email or Norwegian mobile (zod), a hidden honeypot field,
+  and 5 attempts per 10 minutes per client per instance. No IP or user agent is stored, and the contact is never logged.
+- Env var: `BLOB_READ_WRITE_TOKEN` (set by Vercel for production, preview and development).
+
+See the signups:
+- Dashboard: Vercel → Gabbo's projects → Storage → studentchat-waitlist → browse `waitlist/`.
+- CSV: `vercel env pull .env.local`, then `node --env-file=.env.local scripts/export-waitlist.mjs > waitlist.csv`.
+- To delete someone: delete their file in the dashboard (the path is the sha256 of their email/number, lowercased email or +47-number).
