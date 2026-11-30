@@ -67,7 +67,7 @@ export function WaitlistForm({ id, className }: { id?: string; className?: strin
       };
 
   return (
-    <div id={id} className={`min-h-[146px] sm:min-h-[88px] ${className ?? ""}`}>
+    <div id={id} className={`min-h-[136px] sm:min-h-[78px] ${className ?? ""}`}>
       <AnimatePresence mode="wait" initial={false}>
         {state.status === "done" ? (
           <motion.p
@@ -115,9 +115,7 @@ export function WaitlistForm({ id, className }: { id?: string; className?: strin
             <p id={noteId} aria-live="polite" className="mt-3 min-h-5 text-[13px] leading-5">
               {state.status === "error" ? (
                 <span className="text-[#ffb0a3]">{state.message}</span>
-              ) : (
-                <span className="text-[#c8c8d4]">Gratis å starte. Vi bruker det bare til å si fra når det er din tur.</span>
-              )}
+              ) : null}
             </p>
           </motion.form>
         )}

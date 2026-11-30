@@ -1,25 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 
 import "./globals.css";
 
-const sans = Schibsted_Grotesk({
+/**
+ * IBM Plex Sans, variable on weight and width: one file sets the condensed
+ * display (font-stretch 80%) and the body. It is the only preloaded font.
+ */
+const sans = IBM_Plex_Sans({
   variable: "--font-sans-face",
   subsets: ["latin"],
   display: "swap",
+  weight: "variable",
+  axes: ["wdth"],
 });
 
-const mono = JetBrains_Mono({
+/** Plex Mono for labels and the glyph atlas; not preloaded. */
+const mono = IBM_Plex_Mono({
   variable: "--font-mono-face",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
-  title: "StudentChat · læreplanen rett på iMessage",
+  title: "StudentChat · skole, buss og vær på iMessage",
   description:
-    "StudentChat er en iMessage-bot for elever i Norge. Spør om kompetansemål, eksamen, hva «drøft» betyr eller når bussen går. Svar hentet fra Udir, Entur og MET.",
+    "StudentChat er en iMessage-bot for elever i Norge. Spør om kompetansemål, eksamen, bussen eller været, og få svar hentet fra Udir, Entur og MET.",
 };
 
 export const viewport: Viewport = {

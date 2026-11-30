@@ -88,3 +88,8 @@ switched off for those folders only (`eslint.config.mjs`):
 rm -rf lib/ascii
 npx shadcn@latest add https://asciicn.dev/r/glacier-lagoon.json   # answer "no" to overwriting lib/utils.ts
 ```
+
+## Type and icons (v3)
+- IBM Plex Sans (variable, wdth + wght): display at `font-stretch: 80%` (`font-display` utility), body at 100%. The only preloaded font.
+- IBM Plex Mono for labels and the glyph atlas (not preloaded).
+- Favicons come from one 8×8 dot grid: `python3 scripts/make-icons.py` writes `app/icon.svg`, `app/favicon.ico` (16/32/48, the 16px frame drawn pixel by pixel) and `app/apple-icon.png`.

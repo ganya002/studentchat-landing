@@ -7,8 +7,7 @@
  *   https://data.udir.no/kl06/v201906/kjerneelementer-lk20/KE24..KE29
  *   https://data.udir.no/kl06/v201906/fagkoder/MAT1019            (eksamensordning)
  *   https://data.udir.no/kl06/v201906/verb-lk20/VERB16            ("drøfte")
- * See docs/grep-source.md. The bus and weather replies are clearly marked
- * examples: they show the shape of an Entur/MET answer, not live data.
+ * See docs/grep-source.md.
  */
 
 export type Message = {
@@ -34,90 +33,92 @@ export const HERO_THREAD: Message[] = [
   { id: "h3", from: "them", text: "Vil du ha øvingsoppgaver på ett av dem?" },
 ];
 
-export type Chapter = {
-  id: string;
-  title: string;
-  body: string;
-  messages: Message[];
-  example?: boolean;
-};
+/**
+ * Everything the bot can reach, one row per tool, straight from Elias's repo
+ * (src/agents/imessage-agent.ts wires them all in):
+ *   Udir Grep   src/tools/grep.ts         5 tools, ids as in the code
+ *   Entur       src/mcp/client.ts         remote MCP, tool names from its tools/list (2026-11-30)
+ *   MET         src/mcp/client.ts         remote MCP, tool names from its tools/list (2026-11-30)
+ *   Påminnelser src/tools/schedules.ts    create_schedule: cron + timezone + prompt, runs in your thread
+ *   Hukommelse  imessage-agent.ts         Mastra Memory, observationalMemory, stored in LibSQL
+ * Left out on purpose: Entur's poll-departures / poll-trip (live-refresh
+ * helpers for the other two) and Composio (src/tools/composio.ts), whose
+ * toolkits depend on which accounts are connected, so the page can't name them.
+ * The example questions are illustrations of what each tool answers.
+ */
+/** `ask` is an example question; `null` for a tool the others call for you. */
+export type Tool = { id: string; name: string; ask: string | null };
+export type ToolGroup = { source: string; tools: Tool[] };
 
-export const CHAPTERS: Chapter[] = [
+export const TOOL_GROUPS: ToolGroup[] = [
   {
-    id: "laereplan",
-    title: "Læreplanen, ikke en gjetning",
-    body:
-      "Spør hva et fag handler om, og få kjerneelementer og kompetansemål slik de står i LK20. StudentChat slår dem opp hos Udir hver gang.",
-    messages: [
-      { id: "c1a", from: "me", text: "hvilke kjerneelementer har 1P?" },
-      {
-        id: "c1b",
-        from: "them",
-        text:
-          "Seks:\n• Utforsking og problemløsing\n• Modellering og anvendelser\n• Resonnering og argumentasjon\n• Representasjon og kommunikasjon\n• Abstraksjon og generalisering\n• Matematiske kunnskapsområder",
-        source: "Udir · MAT08-01",
-      },
+    source: "Udir · læreplaner",
+    tools: [
+      { id: "hent_laereplan", name: "Læreplaner, kompetansemål, kjerneelementer", ask: "hva må jeg kunne i 1P?" },
+      { id: "sok_grep", name: "Søk etter fag og fagkoder", ask: "hva er fagkoden for norsk vg3?" },
+      { id: "hent_fag_i_programomraade", name: "Fagene på et utdanningsprogram", ask: "hvilke fag har vg1 IT og medieproduksjon?" },
+      { id: "hent_eksamensordning", name: "Eksamensordning for et fag", ask: "kan jeg bli trukket ut til muntlig i 1P?" },
+      { id: "forklar_laereplanverb", name: "Hva oppgaveverbene betyr", ask: "hva betyr «gjør rede for»?" },
     ],
   },
   {
-    id: "eksamen",
-    title: "Hvordan eksamen faktisk foregår",
-    body:
-      "Skriftlig eller muntlig, trekkfag eller obligatorisk. Svaret kommer fra eksamensordningen for fagkoden din.",
-    messages: [
-      { id: "c2a", from: "me", text: "blir det eksamen i 1P da?" },
-      {
-        id: "c2b",
-        from: "them",
-        text:
-          "Kanskje. For elever er 1P et trekkfag, så du kan bli trukket ut til skriftlig og/eller muntlig-praktisk eksamen.",
-        source: "Udir · MAT1019",
-      },
+    source: "Entur · kollektiv",
+    tools: [
+      { id: "trip", name: "Reiseforslag fra A til B", ask: "hvordan kommer jeg til skolen før 08.15?" },
+      { id: "departures", name: "Avganger i sanntid", ask: "når går neste buss fra Nydalen?" },
+      { id: "nearby-stops", name: "Holdeplasser i nærheten", ask: "hvilken holdeplass er nærmest Blindern?" },
+      { id: "alerts", name: "Avvik og innstilte avganger", ask: "er det forsinkelser på T-banen nå?" },
+      { id: "nearby-mobility", name: "Bysykler og sparkesykler", ask: "er det ledige bysykler i nærheten?" },
+      { id: "geocode", name: "Gjør adresser og stedsnavn om til steder", ask: null },
     ],
   },
   {
-    id: "drofte",
-    title: "Hva «drøft» betyr",
-    body:
-      "Oppgaveverbene har en offisiell betydning. Spør, så får du Udirs forklaring og hva den betyr for teksten din.",
-    messages: [
-      { id: "c3a", from: "me", text: "oppgaven sier «drøft». hva vil de egentlig ha?" },
-      {
-        id: "c3b",
-        from: "them",
-        text:
-          "Udir: «Å drøfte er å belyse en sak ved å trekke fram forskjellige sider av den, og argumentere både for og imot. Drøftingen kan avsluttes med en konklusjon.»",
-        source: "Udir · verb i LK20",
-      },
-      { id: "c3c", from: "them", text: "Så: for, imot, og gjerne en konklusjon til slutt." },
+    source: "MET · vær",
+    tools: [
+      { id: "forecast", name: "Værmelding ti dager fram", ask: "blir det regn i Bergen i morgen?" },
+      { id: "alerts", name: "Farevarsler", ask: "er det farevarsel der jeg bor?" },
     ],
   },
   {
-    id: "paaminnelse",
-    title: "Påminnelser som kommer på melding",
-    body: "Si når, så sender den deg en melding. Ingen ny app, ingen kalender å sette opp.",
-    messages: [
-      { id: "c4a", from: "me", text: "minn meg på innlevering torsdag kl 18" },
-      { id: "c4b", from: "them", text: "Den er satt. Du får en melding fra meg torsdag kl. 18.00." },
-    ],
-  },
-  {
-    id: "hjem",
-    title: "Hjem, og om du trenger paraply",
-    body:
-      "Den husker hvor du skal, sjekker avgangene hos Entur og været hos MET, og svarer i én melding.",
-    example: true,
-    messages: [
-      { id: "c5a", from: "me", text: "når går neste buss hjem? trenger jeg paraply?" },
-      {
-        id: "c5b",
-        from: "them",
-        text: "Neste buss hjem går om 7 min, og du er fremme 16.04. MET melder regn fra rundt kl. 16, så ta den med.",
-        source: "Entur · MET",
-      },
+    source: "StudentChat",
+    tools: [
+      { id: "create_schedule", name: "Påminnelser og faste meldinger", ask: "minn meg på å øve hver søndag kl. 18" },
+      { id: "memory", name: "Husker det dere har snakket om", ask: "hva var det jeg sa prøven handlet om?" },
     ],
   },
 ];
+
+/** Why not just ChatGPT. Each line maps to one thing in the repo. */
+export const WHY: { lead: string; rest: string; ref: string }[] = [
+  {
+    lead: "Den bor i Meldinger.",
+    rest: "Du tekster et nummer. Ingen app å laste ned og ingen konto å lage.",
+    ref: "iMessage-adapter",
+  },
+  {
+    lead: "Den husker tråden.",
+    rest: "Si hvilken linje du går på og når prøven er, så trenger du ikke si det igjen.",
+    ref: "Mastra Memory",
+  },
+  {
+    lead: "Den slår opp, i stedet for å huske feil.",
+    rest: "Avgangene kommer fra Entur, været fra MET og læreplanene fra Udir, i det øyeblikket du spør.",
+    ref: "Entur · MET · Udir",
+  },
+  {
+    lead: "Den kan skrive først.",
+    rest: "Be om en påminnelse, så kommer den som en vanlig melding i samme tråd.",
+    ref: "create_schedule",
+  },
+];
+
+/** The real Udir definition of «drøfte» (VERB16), used as the big quote. */
+export const DROFTE = {
+  ask: "oppgaven sier «drøft». hva vil de egentlig ha?",
+  answer:
+    "Å drøfte er å belyse en sak ved å trekke fram forskjellige sider av den, og argumentere både for og imot. Drøftingen kan avsluttes med en konklusjon.",
+  source: "Udir · verb i LK20",
+};
 
 export const FAQ: { q: string; a: string }[] = [
   {

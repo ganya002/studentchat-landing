@@ -1,13 +1,13 @@
 const LINKS = [
   { href: "#hva", label: "Hva den kan" },
-  { href: "#slik", label: "Slik funker det" },
-  { href: "#personvern", label: "Personvern" },
+  { href: "#hvorfor", label: "Hvorfor ikke ChatGPT" },
+  { href: "#personvern", label: "Kom i gang" },
 ];
 
 /** The wordmark is just type; the amber period is the only accent. */
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={`font-semibold tracking-[-0.025em] ${className ?? ""}`}>
+    <span className={`font-display font-semibold tracking-[-0.02em] ${className ?? ""}`}>
       studentchat<span className="text-primary">.</span>
     </span>
   );

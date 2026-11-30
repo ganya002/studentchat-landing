@@ -147,7 +147,6 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
   }
   ::selection {
@@ -463,4 +462,22 @@
 .ios-font {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-feature-settings: normal;
+}
+
+/* ---------- Type ---------- */
+/* Display: the same Plex variable file, pulled in on the width axis. */
+@utility font-display {
+  font-stretch: 80%;
+}
+
+/* A dark halo that follows the letterforms, so the headline stays readable
+   over the sky without a panel hiding the scene. */
+.hero-halo {
+  text-shadow:
+    0 0 3px rgb(5 5 26),
+    0 0 5px rgb(5 5 26),
+    0 0 6px rgb(5 5 26),
+    0 0 10px rgb(5 5 26 / 0.95),
+    0 0 24px rgb(5 5 26 / 0.85),
+    0 0 48px rgb(5 5 26 / 0.6);
 }
