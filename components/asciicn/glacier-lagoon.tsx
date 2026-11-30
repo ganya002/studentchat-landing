@@ -332,7 +332,9 @@ vec3 glacierColor(vec2 uv, vec2 res, float t) {
   glacierHalfW = 0.5 * aspect * glacierSqueeze;
   glacierScale = clamp(glacierHalfW / 0.85, 0.6, 1.15);
   glacierSun = vec2(glacierAt(0.46), GLACIER_HORIZON + 0.034);
-  float x = (uv.x - 0.5) * aspect * glacierSqueeze;
+  // StudentChat patch: glacierPan slides the view along the lagoon, in shares
+  // of the half width (0.4 brings the sun from 73% to 53% across the box).
+  float x = (uv.x - 0.5) * aspect * glacierSqueeze + glacierPan * glacierHalfW;
   float y = uv.y;
 
   vec3 col = y >= GLACIER_HORIZON ? glacierAbove(x, y) : glacierWater(x, y);
@@ -441,6 +443,10 @@ export interface GlacierLagoonProps extends Omit<
 > {
   /** How strongly it draws, from 0 (faint, for text on top) to 1. Default 1. */
   intensity?: number;
+  /** StudentChat patch: pan the view along the lagoon, in shares of the half width. Default 0. */
+  pan?: number;
+  /** StudentChat patch: passed to AsciiShader, caps the canvas DPR. */
+  maxDpr?: number;
   /** The band of low mist sliding across the water. Default `true`. */
   mist?: boolean;
   /**
@@ -481,6 +487,7 @@ export const GlacierLagoon = ({
   stillTime = 0,
   intensity = 1,
   mist = true,
+  pan = 0,
   fallback = FALLBACK,
   // The scene has no pointer response; keep the flag off the DOM.
   interactive: _interactive,
@@ -494,6 +501,7 @@ export const GlacierLagoon = ({
       uniforms={{
         glacierIntensity: clamp(intensity, 0, 1),
         glacierMistOn: mist ? 1 : 0,
+        glacierPan: pan,
       }}
       charset={charset}
       chars={chars}

@@ -77,7 +77,6 @@ export function WaitlistForm({ id, className }: { id?: string; className?: strin
             role="status"
             className="flex h-12 items-center text-[17px] font-medium text-foreground"
           >
-            <span className="mr-2.5 inline-block size-2 rounded-full bg-primary" aria-hidden />
             Takk! Du er på lista.
           </motion.p>
         ) : (

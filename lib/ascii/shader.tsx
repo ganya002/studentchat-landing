@@ -220,6 +220,11 @@ export interface AsciiShaderProps
   animate?: boolean;
   /** Frame rate cap. Default 30. */
   fps?: number;
+  /**
+   * StudentChat patch: highest backing-store DPR. Default 3. Lower it to
+   * trade a little glyph sharpness for a cheaper canvas on small screens.
+   */
+  maxDpr?: number;
   /** The moment shown when motion is off or reduced, in field seconds. Default 0. */
   stillTime?: number;
   /** A number fields read as `u_seed`, for seeded variations. Default 0. */
@@ -491,6 +496,7 @@ export const AsciiShader = ({
   speed = 1,
   animate = true,
   fps,
+  maxDpr = 3,
   stillTime = 0,
   seed,
   interaction,
@@ -589,6 +595,8 @@ export const AsciiShader = ({
   const settingsRef = useRef(settings);
   const glowRef = useRef(1);
   const cellRef = useRef(cell);
+  const maxDprRef = useRef(maxDpr);
+  maxDprRef.current = maxDpr;
   const squareRef = useRef(square);
   const ditherRef = useRef(ditherMatrix);
 
@@ -738,10 +746,12 @@ export const AsciiShader = ({
       const width = Number.parseFloat(style.width) || root.offsetWidth;
       const height = Number.parseFloat(style.height) || root.offsetHeight;
       const device = window.devicePixelRatio || 1;
-      const dpr =
+      const dpr = Math.min(
         width * height * device * device > PIXEL_BUDGET
           ? Math.min(device, 2)
-          : Math.min(device, 3);
+          : Math.min(device, 3),
+        Math.max(1, maxDprRef.current)
+      );
       const metrics = measureCell({
         cell: cellRef.current ?? readCell(root),
         dpr,

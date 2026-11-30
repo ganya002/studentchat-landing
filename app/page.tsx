@@ -1,6 +1,6 @@
-import { HeroBackground } from "@/components/site/hero-background";
+import { HeroScene } from "@/components/site/hero-background";
 import { HeroPhone } from "@/components/site/hero-phone";
-import { Mark, Nav } from "@/components/site/nav";
+import { Nav, Wordmark } from "@/components/site/nav";
 import { Story } from "@/components/site/story";
 import { WaitlistForm } from "@/components/site/waitlist-form";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -28,24 +28,33 @@ export default function Home() {
       <main id="top">
         {/* 1. Hero */}
         <section className="p-1.5" aria-labelledby="hero-title">
-          <div className="relative isolate overflow-hidden rounded-[20px] border border-white/8 lg:h-[calc(100svh-12px)] lg:min-h-[700px]">
-            <HeroBackground />
-            <div className="mx-auto grid h-full max-w-[1280px] items-center gap-12 px-5 pt-28 pb-12 sm:px-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-8 lg:px-14 lg:pt-20 lg:pb-8">
-              <div className="max-w-[600px]">
+          <div
+            data-hero-frame
+            className="relative isolate overflow-hidden rounded-[20px] border border-white/8 bg-[#0a0b1c] lg:h-[calc(100svh-12px)] lg:min-h-[680px]"
+          >
+            <HeroScene variant="desktop" />
+            <div className="mx-auto grid h-full max-w-[1280px] gap-0 px-5 pt-28 pb-10 sm:px-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8 lg:px-14 lg:pt-20 lg:pb-0">
+              <div id="hero-copy" className="relative max-w-[520px]">
+                {/* A tight, soft fade right behind the copy; the scene stays full strength elsewhere. */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -inset-x-8 -inset-y-6 -z-10 rounded-[56px] bg-[rgb(5_5_26/0.78)] blur-2xl max-lg:hidden"
+                />
                 <p className="mb-5 text-[14px] font-medium text-[#d6d6e0]">For elever i Norge · på iMessage</p>
                 <h1
                   id="hero-title"
-                  className="text-[44px] leading-[0.98] font-semibold tracking-[-0.035em] text-balance sm:text-[60px] lg:text-[66px] xl:text-[76px]"
+                  className="text-[44px] leading-[0.98] font-semibold tracking-[-0.035em] text-balance sm:text-[60px] lg:text-[62px] xl:text-[72px]"
                 >
                   Tekst og få svar rett fra læreplanen.
                 </h1>
-                <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.5] text-[#d0d0dc] sm:text-[19px] lg:max-w-[29rem] xl:max-w-[34rem]">
-                  StudentChat er en iMessage-bot som husker hva dere har snakket om. Spør hva du må kunne til eksamen, hva «drøft» betyr eller når bussen går, og få svar hentet fra Udir, Entur og MET.
+                <p className="mt-6 text-[18px] leading-[1.5] text-[#e2e2ea] sm:text-[19px]">
+                  StudentChat er en iMessage-bot som husker det dere har snakket om. Spør hva du må kunne til eksamen, hva «drøft» betyr eller når bussen går, og få svar hentet fra Udir, Entur og MET.
                 </p>
                 <WaitlistForm className="mt-9" />
               </div>
-              <div className="flex justify-center lg:justify-end lg:pr-4">
-                <HeroPhone className="[--phone-w:min(290px,74vw)] lg:[--phone-w:clamp(250px,calc((100svh-190px)/2.0862),330px)]" />
+              <div className="relative flex justify-center max-lg:pt-[470px] lg:h-full lg:items-end lg:justify-end lg:pb-10">
+                <HeroScene variant="mobile" />
+                <HeroPhone className="[--phone-w:min(270px,70vw)] lg:[--phone-w:clamp(230px,calc((100svh-240px)/2.0862),290px)]" />
               </div>
             </div>
           </div>
@@ -135,10 +144,7 @@ export default function Home() {
         </section>
       </main>
       <footer className="mx-auto flex max-w-[1180px] flex-col gap-3 px-5 py-10 text-[13px] text-[#a3a3b0] sm:flex-row sm:items-center sm:justify-between sm:px-10">
-        <span className="flex items-center gap-2 text-foreground">
-          <Mark className="size-4" />
-          studentchat
-        </span>
+        <Wordmark className="text-[15px] text-foreground" />
         <span>Ikke tilknyttet Udir, Entur eller MET.</span>
       </footer>
     </>

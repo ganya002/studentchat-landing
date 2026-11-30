@@ -67,11 +67,22 @@ anything else.
 curl -i -X POST localhost:3000/api/waitlist -H 'content-type: application/json' -d '{"contact":"ola@example.no"}'
 ```
 
+## Hero background and performance
+
+`components/site/hero-background.tsx` places the scene twice in CSS (full frame on
+desktop, a 720px window under the copy on phones) and mounts one WebGL canvas for the
+current breakpoint. The canvas starts after `load`, on the first pointer/touch/key/scroll
+or after ~1.5 s of idle, whichever is first; a CSS gradient in the scene's colours sits
+underneath and the canvas fades in over it. DPR is capped at 2 on desktop and 1.5 on
+phones, 20 fps on phones.
+
 ## Updating the asciicn engine
 
-`lib/ascii/` and `components/asciicn/` are vendored from the shadcn registry. ESLint's
-React Compiler rules are switched off for those folders only (`eslint.config.mjs`) so
-they stay byte-for-byte re-installable:
+`lib/ascii/` and `components/asciicn/` are vendored from the shadcn registry, with two
+small, marked patches (search for "StudentChat patch"): a `pan` prop on
+`GlacierLagoon` that slides the view along the lagoon, and a `maxDpr` prop on
+`AsciiShader`. Re-apply them if you reinstall. ESLint's React Compiler rules are
+switched off for those folders only (`eslint.config.mjs`):
 
 ```bash
 rm -rf lib/ascii

@@ -1,63 +1,134 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { GlacierLagoon } from "@/components/asciicn/glacier-lagoon";
 
-/** Same flat sky-and-lagoon gradient the scene shows before its first frame. */
-const FALLBACK =
-  "linear-gradient(to bottom, #0f1130 0%, #1c1a3c 40%, #6e3f5c 52%, #c9876a 57%, #2a2340 58.5%, #0d1022 100%)";
+const DESKTOP = "(min-width: 1024px)";
+
+const subscribe = (onChange: () => void) => {
+  const mq = window.matchMedia(DESKTOP);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+};
+const useIsDesktop = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(DESKTOP).matches,
+    () => true,
+  );
 
 /**
- * The glacier lagoon at midnight, behind the hero. Dots, truecolor, square
- * cells of 7px and a Bayer 4 dither, exactly like the asciicn gallery. It
- * pauses offscreen and in hidden tabs, and holds the frame at 20 s under
- * prefers-reduced-motion (both built into AsciiShader).
- *
- * Creating a WebGL2 context and linking the scene shader is the most
- * expensive thing on the page, so it waits until the headline and form have
- * painted and the main thread is idle. Until then the scene's own fallback
- * gradient sits behind the hero, and the canvas fades in over it.
+ * Start the WebGL scene only once the page is settled: after load, on the
+ * first sign of a person (pointer, touch, key, scroll) or when the main
+ * thread has been idle for a moment, whichever comes first. Creating the
+ * context and linking the scene shader is the most expensive thing on the
+ * page, so it never competes with the headline, the form or hydration.
  */
-export function HeroBackground() {
+function useStartWhenSettled() {
   const [ready, setReady] = useState(false);
-
   useEffect(() => {
-    const start = () => setReady(true);
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(start, { timeout: 1200 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const id = setTimeout(start, 300);
-    return () => clearTimeout(id);
+    let done = false;
+    let idle = 0;
+    let timer = 0;
+    const events = ["pointermove", "pointerdown", "touchstart", "keydown", "wheel", "scroll"] as const;
+    const start = () => {
+      if (done) return;
+      done = true;
+      events.forEach((e) => window.removeEventListener(e, start));
+      setReady(true);
+    };
+    const arm = () => {
+      events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
+      timer = window.setTimeout(() => {
+        const ric = window.requestIdleCallback as Window["requestIdleCallback"] | undefined;
+        idle = ric ? ric(start, { timeout: 1000 }) : window.setTimeout(start, 0);
+      }, 1500);
+    };
+    if (document.readyState === "complete") arm();
+    else window.addEventListener("load", arm, { once: true });
+    return () => {
+      done = true;
+      window.removeEventListener("load", arm);
+      events.forEach((e) => window.removeEventListener(e, start));
+      clearTimeout(timer);
+      (window.cancelIdleCallback as Window["cancelIdleCallback"] | undefined)?.(idle);
+    };
   }, []);
+  return ready;
+}
+
+/**
+ * The glacier lagoon at midnight, behind the hero: dots, truecolor, square
+ * 7px cells, Bayer 4 dither, like the asciicn gallery. It pauses offscreen
+ * and in hidden tabs and holds the 20 s frame under prefers-reduced-motion
+ * (built into AsciiShader). `pan` slides the view so the sun and the big
+ * iceberg sit in the open gap between the headline and the phone.
+ */
+/**
+ * The glacier lagoon at midnight: dots, truecolor, square 7px cells, Bayer 4
+ * dither, like the asciicn gallery. It pauses offscreen and in hidden tabs
+ * and holds the 20 s frame under prefers-reduced-motion (built into
+ * AsciiShader). `pan` slides the view so the sun and the big iceberg sit in
+ * the open gap between the headline and the phone.
+ *
+ * Two placements, one canvas: on desktop it fills the hero frame; on a phone
+ * it is a 720px window that starts under the copy (the empty upper sky fades
+ * in behind the end of the copy) with the sun and iceberg above the phone.
+ * Both are positioned in CSS, so nothing moves after hydration.
+ */
+export function HeroScene({ variant }: { variant: "desktop" | "mobile" }) {
+  const ready = useStartWhenSettled();
+  const desktop = useIsDesktop();
+  const mine = variant === "desktop" ? desktop : !desktop;
 
   return (
-    <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden bg-[#0a0b1c]">
-      <div className="absolute inset-y-0 right-0 left-0 lg:left-[-40%] xl:left-[-56%]">
-        {ready ? (
-          <GlacierLagoon
-            charset="dots"
-            colorMode="truecolor"
-            square
-            cell={7}
-            dither="bayer4"
-            stillTime={20}
-            speed={0.8}
-            fallback={<Fallback />}
-            className="absolute inset-0"
-          />
-        ) : (
-          <Fallback />
-        )}
-      </div>
-      {/* Clears the sky behind the headline and lifts the phone off the water. */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_23%_52%,rgb(5_5_26/0.9)_0%,rgb(5_5_26/0.8)_50%,rgb(5_5_26/0.35)_80%,transparent_100%)] max-lg:bg-[linear-gradient(180deg,rgb(5_5_26/0.88)_0%,rgb(5_5_26/0.72)_50%,rgb(5_5_26/0.15)_80%,transparent_100%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#05051a]/70 to-transparent" />
+    <div
+      aria-hidden
+      className={
+        variant === "desktop"
+          ? "absolute inset-0 -z-10 overflow-hidden max-lg:hidden"
+          : "absolute -inset-x-5 -top-[150px] -z-10 h-[720px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,#000_30%)] sm:-inset-x-10 lg:hidden"
+      }
+    >
+      <Fallback desktop={variant === "desktop"} />
+      {ready && mine ? (
+        <GlacierLagoon
+          charset="dots"
+          colorMode="truecolor"
+          square
+          cell={7}
+          dither="bayer4"
+          stillTime={20}
+          speed={0.8}
+          fps={desktop ? 24 : 20}
+          maxDpr={desktop ? 2 : 1.5}
+          pan={desktop ? 0.4 : 0.3}
+          fallback={null}
+          className="absolute inset-0"
+        />
+      ) : null}
     </div>
   );
 }
 
-function Fallback() {
-  return <div className="absolute inset-0 opacity-40" style={{ background: FALLBACK }} />;
+/**
+ * What shows before the first frame (and without WebGL): the scene's own
+ * night paper, the rose band on the horizon and the sun's glow, roughly where
+ * the dots will draw them, so the canvas cross-fades in without a jump.
+ */
+function Fallback({ desktop }: { desktop: boolean }) {
+  const sun = desktop ? "53% 55%" : "58% 56%";
+  return (
+    <div
+      className="absolute inset-0"
+      style={{
+        background: [
+          `radial-gradient(ellipse 9% 7% at ${sun}, rgb(255 240 210 / 0.55), transparent 70%)`,
+          `radial-gradient(ellipse 38% 12% at ${sun}, rgb(219 128 120 / 0.28), transparent 75%)`,
+          "linear-gradient(to bottom, #0b0c22 0%, #15143a 38%, #3a2848 54%, #4a3050 57.5%, #111530 58.5%, #0b0d22 100%)",
+        ].join(","),
+      }}
+    />
+  );
 }
