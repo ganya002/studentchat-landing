@@ -26,3 +26,6 @@ desktop  min 3.14  p1 16.06   (9 px under 4.5, at the bottom of «i én tråd» 
 wide     min 4.65  p1 16.46
 mobile   min 19.59
 The form sits on its own black input and amber button. Lighthouse accessibility 100.
+
+## v3.1: Doto headline (white, dots) with the same halo, pixels within 4px of the dots
+lg-1024 min 7.65 · desktop 1440 min 8.02 · wide 1920 min 6.93 · mobile min 19.61

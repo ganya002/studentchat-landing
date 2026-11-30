@@ -24,13 +24,12 @@ export const HERO_THREAD: Message[] = [
     id: "h2",
     from: "them",
     text:
-      "1P har 12 kompetansemål. Tre du bør kunne godt:\n\n" +
+      "1P har 12 kompetansemål. To av dem handler om prosent og funksjoner.\n\n" +
       "• bruke prosent, prosentpoeng, promille og vekstfaktor i utregninger og presentere og begrunne løsninger\n" +
-      "• tolke og bruke funksjoner i matematisk modellering og problemløsing\n" +
-      "• tolke og regne med rotuttrykk, potenser og tall på standardform",
+      "• tolke og bruke funksjoner i matematisk modellering og problemløsing",
     source: "Udir · MAT08-01",
   },
-  { id: "h3", from: "them", text: "Vil du ha øvingsoppgaver på ett av dem?" },
+  { id: "h3", from: "them", text: "Skal jeg lage noen oppgaver på prosent?" },
 ];
 
 /**
@@ -54,7 +53,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
   {
     source: "Udir · læreplaner",
     tools: [
-      { id: "hent_laereplan", name: "Læreplaner, kompetansemål, kjerneelementer", ask: "hva må jeg kunne i 1P?" },
+      { id: "hent_laereplan", name: "Læreplaner og kompetansemål", ask: "hva må jeg kunne i 1P?" },
       { id: "sok_grep", name: "Søk etter fag og fagkoder", ask: "hva er fagkoden for norsk vg3?" },
       { id: "hent_fag_i_programomraade", name: "Fagene på et utdanningsprogram", ask: "hvilke fag har vg1 IT og medieproduksjon?" },
       { id: "hent_eksamensordning", name: "Eksamensordning for et fag", ask: "kan jeg bli trukket ut til muntlig i 1P?" },
@@ -69,7 +68,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
       { id: "nearby-stops", name: "Holdeplasser i nærheten", ask: "hvilken holdeplass er nærmest Blindern?" },
       { id: "alerts", name: "Avvik og innstilte avganger", ask: "er det forsinkelser på T-banen nå?" },
       { id: "nearby-mobility", name: "Bysykler og sparkesykler", ask: "er det ledige bysykler i nærheten?" },
-      { id: "geocode", name: "Gjør adresser og stedsnavn om til steder", ask: null },
+      { id: "geocode", name: "Finner adresser og stedsnavn", ask: null },
     ],
   },
   {
@@ -91,23 +90,23 @@ export const TOOL_GROUPS: ToolGroup[] = [
 /** Why not just ChatGPT. Each line maps to one thing in the repo. */
 export const WHY: { lead: string; rest: string; ref: string }[] = [
   {
-    lead: "Den bor i Meldinger.",
-    rest: "Du tekster et nummer. Ingen app å laste ned og ingen konto å lage.",
+    lead: "Den ligger i Meldinger.",
+    rest: "Du lagrer nummeret og tekster. Ikke noe å laste ned.",
     ref: "iMessage-adapter",
   },
   {
-    lead: "Den husker tråden.",
-    rest: "Si hvilken linje du går på og når prøven er, så trenger du ikke si det igjen.",
+    lead: "Du slipper å gjenta deg.",
+    rest: "Har du sagt at du går vg2 og har tyskprøve fredag, så vet den det neste gang du spør.",
     ref: "Mastra Memory",
   },
   {
-    lead: "Den slår opp, i stedet for å huske feil.",
-    rest: "Avgangene kommer fra Entur, været fra MET og læreplanene fra Udir, i det øyeblikket du spør.",
+    lead: "Bussavgangene er fra i dag.",
+    rest: "Den spør Entur hver gang du spør den. Værmeldingen hentes fra MET og læreplanene fra Udir.",
     ref: "Entur · MET · Udir",
   },
   {
     lead: "Den kan skrive først.",
-    rest: "Be om en påminnelse, så kommer den som en vanlig melding i samme tråd.",
+    rest: "Be den minne deg på å øve hver søndag kl. 18, så dukker det opp en melding i samme tråd.",
     ref: "create_schedule",
   },
 ];
@@ -123,22 +122,22 @@ export const DROFTE = {
 export const FAQ: { q: string; a: string }[] = [
   {
     q: "Hva koster det?",
-    a: "Det er gratis å starte. Hva som eventuelt skal koste penger senere, er ikke bestemt ennå.",
+    a: "Gratis å starte. Om noe skal koste penger senere, har vi ikke bestemt.",
   },
   {
     q: "Hvorfor venteliste?",
-    a: "Vi slipper inn noen få om gangen mens vi bygger. Når det er din tur, får du nummeret du skal tekste.",
+    a: "Nummeret tåler bare noen få brukere om gangen akkurat nå. Vi slipper inn flere etter hvert og sender deg nummeret når det er din tur.",
   },
   {
     q: "Trenger jeg iPhone?",
-    a: "Ja, foreløpig. StudentChat går gjennom iMessage, så du trenger en iPhone, iPad eller Mac.",
+    a: "Ja, eller en iPad eller Mac. Den går gjennom iMessage.",
   },
   {
     q: "Funker det for min linje?",
-    a: "Det er laget for alle elever i Norge. Udirs database har læreplanene for alle LK20-fag, så du kan spørre om dine.",
+    a: "Ja, hvis faget har en LK20-læreplan. Den slår opp i Udirs læreplandatabase, og der ligger alle.",
   },
   {
     q: "Hvor kommer svarene fra?",
-    a: "Læreplaner, kompetansemål, kjerneelementer, eksamensordninger og oppgaveverb hentes fra Udirs læreplandatabase (Grep). Reiser fra Entur, vær fra MET. Er du i tvil, gjelder alltid det læreren din sier.",
+    a: "Skolefag slås opp i Udirs læreplandatabase Grep. Reiser kommer fra Entur og vær fra Meteorologisk institutt. Resten svarer språkmodellen selv, og den kan ta feil.",
   },
 ];

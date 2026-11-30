@@ -466,6 +466,12 @@
 
 /* ---------- Type ---------- */
 /* Display: the same Plex variable file, pulled in on the width axis. */
+/* Round dots, to match the background charset. */
+@utility font-dots {
+  font-family: var(--font-dots-face), ui-monospace, monospace;
+  font-variation-settings: "ROND" 100;
+}
+
 @utility font-display {
   font-stretch: 80%;
 }
