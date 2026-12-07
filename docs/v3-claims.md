@@ -6,7 +6,10 @@ Repo = github.com/EliasSlettemark/studentchat.ai (clone in /workspace/studentcha
 |---|---|
 | Hero «Spør om det du trenger til skolen» | Udir tools `src/tools/grep.ts` (school). Buses and weather are on the page below, not in this line, so it does not say «alt». |
 | Meta description (Udir, Entur, MET) | same files |
-| Hero chat: 1P has 12 kompetansemål, two quoted (prosent, funksjoner) | Udir Grep MAT08-01 / KV31 (docs/grep-source.md) |
+| Hero chat, morning briefing: «Du sa du har tysk og matte i dag» | Memory, not a timetable tool. The student told it earlier; there is no timetable in the repo (`imessage-agent.ts` Mastra Memory). |
+| Hero chat, trip: leave 07.47, trikk 12 from Torshov 07.48, at Elvebakken 08.02 | Entur Journey Planner v3, Tue 2026-12-08, from Vogts gate 46, Oslo to Elvebakken vgs. See docs/v33-trip.md. |
+| Hero chat, weather: «Klart og kaldt, et par minus. Ingen nedbør.» | MET locationforecast 2.0 for Elvebakken (59.919, 10.753), updated 2026-12-07, forecast for 2026-12-08. |
+| Hero chat, reminder «tyskprøven fredag» | `create_schedule` (`src/tools/schedules.ts`); the bot can write first, which is also how the 07.02 briefing arrives. |
 | Index, Udir rows (5) | `src/tools/grep.ts`: sok_grep, hent_fag_i_programomraade, hent_laereplan, hent_eksamensordning, forklar_laereplanverb |
 | Index, Entur rows (6) | Entur journey-planner MCP tools/list, 2026-11-30: trip, departures, nearby-stops, alerts, nearby-mobility, geocode (poll-* left out, they're refresh helpers) |
 | Index, MET rows (2) | MET MCP tools/list, 2026-11-30: forecast, alerts |

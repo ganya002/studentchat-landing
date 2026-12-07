@@ -10,10 +10,13 @@ export function IPhone({
   children,
   className,
   label,
+  time = "9:41",
 }: {
   children: ReactNode;
   className?: string;
   label: string;
+  /** Status bar clock, iOS-style. */
+  time?: string;
 }) {
   return (
     <figure className={className} aria-label={label} role="img">
@@ -25,7 +28,7 @@ export function IPhone({
         <span aria-hidden className="iphone__button" style={{ right: "-0.9%", top: "26%", height: "10%" }} />
         <div className="iphone__bezel" />
         <div className="iphone__screen" aria-hidden>
-          <StatusBar />
+          <StatusBar time={time} />
           <div className="ios-island" />
           <Header />
           {children}
@@ -37,10 +40,10 @@ export function IPhone({
   );
 }
 
-function StatusBar() {
+function StatusBar({ time }: { time: string }) {
   return (
     <div className="ios-status">
-      <span>9:41</span>
+      <span>{time}</span>
       <span className="flex items-center" style={{ gap: "calc(var(--pt) * 6)" }}>
         <svg viewBox="0 0 18 12" style={{ width: "calc(var(--pt) * 18)" }} fill="#fff">
           <rect x="0" y="8" width="3" height="4" rx="1" />

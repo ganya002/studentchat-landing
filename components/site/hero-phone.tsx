@@ -10,20 +10,20 @@ import { MessageList, type Receipt } from "./messages";
 
 type Frame = { shown: number; typing: boolean; receipt: Receipt; at: number };
 
-// The thread plays once, like a real exchange: sent, delivered, read, typing, reply.
+// The bot writes first, then the student replies, then a short confirmation.
 const SCRIPT: Frame[] = [
-  { at: 500, shown: 1, typing: false, receipt: null },
-  { at: 1100, shown: 1, typing: false, receipt: "levert" },
-  { at: 1700, shown: 1, typing: false, receipt: "lest" },
-  { at: 2000, shown: 1, typing: true, receipt: "lest" },
-  { at: 3500, shown: 2, typing: false, receipt: "lest" },
-  { at: 4100, shown: 2, typing: true, receipt: "lest" },
-  { at: 5000, shown: 3, typing: false, receipt: "lest" },
+  { at: 400, shown: 0, typing: true, receipt: null },
+  { at: 2400, shown: 1, typing: false, receipt: null },
+  { at: 3800, shown: 2, typing: false, receipt: null },
+  { at: 4300, shown: 2, typing: false, receipt: "levert" },
+  { at: 4900, shown: 2, typing: false, receipt: "lest" },
+  { at: 5200, shown: 2, typing: true, receipt: "lest" },
+  { at: 6600, shown: 3, typing: false, receipt: "lest" },
 ];
 const FINAL = SCRIPT[SCRIPT.length - 1];
 
 const LABEL =
-  "iPhone med en iMessage-samtale. Eleven spør: hva må jeg kunne til eksamen i matematikk 1P? StudentChat svarer at 1P har 12 kompetansemål og lister tre av dem fra Udir.";
+  "iPhone med en iMessage-samtale. Klokken er 7:02. StudentChat skriver først: god morgen, du sa du har tysk og matte i dag, dra hjemmefra 07.47 for å rekke trikk 12 fra Torshov 07.48, fremme ved skolen 08.02, klart og kaldt. Eleven svarer: takk, minn meg på tyskprøven fredag. StudentChat bekrefter at påminnelsen er satt.";
 
 export function HeroPhone({ className }: { className?: string }) {
   const reduce = useReducedMotion();
@@ -39,12 +39,12 @@ export function HeroPhone({ className }: { className?: string }) {
   }, [reduce]);
 
   return (
-    <IPhone className={className} label={LABEL}>
+    <IPhone className={className} label={LABEL} time="7:02">
       <div className="ios-thread">
         <div className="ios-stamp">
           <b>iMessage</b>
           <br />
-          I dag 9:41
+          I dag 07:02
         </div>
         <MessageList messages={HERO_THREAD.slice(0, frame.shown)} typing={frame.typing} receipt={frame.receipt} />
       </div>

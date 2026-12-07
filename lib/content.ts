@@ -19,17 +19,16 @@ export type Message = {
 };
 
 export const HERO_THREAD: Message[] = [
-  { id: "h1", from: "me", text: "hva må jeg kunne til eksamen i matematikk 1P?" },
   {
-    id: "h2",
+    id: "h1",
     from: "them",
     text:
-      "1P har 12 kompetansemål. To av dem handler om prosent og funksjoner.\n\n" +
-      "• bruke prosent, prosentpoeng, promille og vekstfaktor i utregninger og presentere og begrunne løsninger\n" +
-      "• tolke og bruke funksjoner i matematisk modellering og problemløsing",
-    source: "Udir · MAT08-01",
+      "God morgen. Du sa du har tysk og matte i dag. Dra hjemmefra kl. 07.47, så rekker du trikk 12 fra Torshov kl. 07.48. Fremme ved skolen 08.02.\n\n" +
+      "Klart og kaldt, et par minus. Ingen nedbør.",
+    source: "Entur · MET",
   },
-  { id: "h3", from: "them", text: "Skal jeg lage noen oppgaver på prosent?" },
+  { id: "h2", from: "me", text: "takk, minn meg på tyskprøven fredag" },
+  { id: "h3", from: "them", text: "Den er satt. Du får en melding fredag tidlig." },
 ];
 
 /**
