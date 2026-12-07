@@ -14,25 +14,33 @@ export default function Home() {
     <>
       <Nav />
       <main id="top">
-        {/* 1. Hero: headline up in the sky, form low on the left, the phone bleeding off the bottom. */}
+        {/* 1. Hero: headline at the top middle, form under it, the phone rising from the bottom edge. */}
         <section className="p-1.5" aria-labelledby="hero-title">
           <div
             data-hero-frame
-            className="relative isolate overflow-hidden rounded-[20px] border border-white/8 bg-[#0a0b1c] lg:h-[calc(100svh-12px)] lg:min-h-[700px]"
+            className="relative isolate overflow-hidden rounded-[20px] border border-white/8 bg-[#0a0b1c] min-h-[calc(100svh-12px)] lg:h-[calc(100svh-12px)] lg:min-h-[700px]"
           >
             <HeroScene variant="desktop" />
-            <div className="relative px-5 pt-28 sm:px-10 lg:h-full lg:px-14 lg:pt-0">
-              <h1
-                id="hero-title"
-                className={`${dots} hero-halo text-[40px] leading-[1.08] sm:text-[60px] lg:absolute lg:top-[12%] lg:left-14 lg:text-[clamp(52px,5vw,88px)]`}
-              >
-                Spør om læreplanen <br className="max-lg:hidden" />
-                eller når bussen&nbsp;går
-              </h1>
-              <WaitlistForm className="mt-8 lg:absolute lg:bottom-14 lg:left-[calc(3.5rem+6vw)] lg:mt-0 lg:w-[460px]" />
-              <div className="relative flex justify-center max-lg:pt-[400px] lg:absolute lg:right-[6vw] lg:-bottom-[9%] lg:block">
+            <div className="relative flex min-h-[calc(100svh-12px)] flex-col items-center px-5 pt-28 sm:px-10 lg:h-full lg:px-14 lg:pt-24">
+              <div className="relative z-10 flex w-full flex-col items-center">
+                {/* Soft scrim so the headline and form stay readable over the horizon band. */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -inset-x-10 -inset-y-6 -z-10 rounded-[56px] bg-[rgb(5_5_26/0.78)] blur-2xl max-lg:hidden"
+                />
+                <h1
+                  id="hero-title"
+                  className={`${dots} hero-halo text-center text-[34px] leading-[1.12] sm:text-[48px] lg:text-[clamp(44px,3.8vw,68px)]`}
+                >
+                  Spør om det <br className="lg:hidden" />
+                  du trenger
+                  <br /> til skolen
+                </h1>
+                <WaitlistForm className="mx-auto mt-7 w-full max-w-[460px] text-center [&_[role=status]]:justify-center" />
+              </div>
+              <div className="relative mt-6 flex w-full flex-1 flex-col items-center justify-end lg:-mb-[10%]">
                 <HeroScene variant="mobile" />
-                <HeroPhone className="[--phone-w:min(270px,70vw)] lg:[--phone-w:clamp(230px,calc((100svh-200px)/2.0862),300px)]" />
+                <HeroPhone className="[--phone-w:min(250px,64vw)] lg:[--phone-w:clamp(220px,calc((100svh-320px)/2.0862),280px)]" />
               </div>
             </div>
           </div>

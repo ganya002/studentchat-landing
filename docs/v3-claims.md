@@ -4,7 +4,7 @@ Repo = github.com/EliasSlettemark/studentchat.ai (clone in /workspace/studentcha
 
 | Copy on the page | Source |
 |---|---|
-| Hero «Spør om læreplanen eller når bussen går» | Udir tools `src/tools/grep.ts`, Entur MCP `src/mcp/client.ts` |
+| Hero «Spør om det du trenger til skolen» | Udir tools `src/tools/grep.ts` (school). Buses and weather are on the page below, not in this line, so it does not say «alt». |
 | Meta description (Udir, Entur, MET) | same files |
 | Hero chat: 1P has 12 kompetansemål, two quoted (prosent, funksjoner) | Udir Grep MAT08-01 / KV31 (docs/grep-source.md) |
 | Index, Udir rows (5) | `src/tools/grep.ts`: sok_grep, hent_fag_i_programomraade, hent_laereplan, hent_eksamensordning, forklar_laereplanverb |

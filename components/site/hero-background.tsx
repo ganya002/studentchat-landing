@@ -103,7 +103,7 @@ export function HeroScene({ variant }: { variant: "desktop" | "mobile" }) {
           speed={0.8}
           fps={desktop ? 24 : 20}
           maxDpr={desktop ? 2 : 1.5}
-          pan={desktop ? 0.4 : 0.3}
+          pan={desktop ? -0.35 : -0.2}
           fallback={null}
           className="absolute inset-0"
         />
@@ -118,7 +118,7 @@ export function HeroScene({ variant }: { variant: "desktop" | "mobile" }) {
  * the dots will draw them, so the canvas cross-fades in without a jump.
  */
 function Fallback({ desktop }: { desktop: boolean }) {
-  const sun = desktop ? "53% 55%" : "58% 56%";
+  const sun = desktop ? "28% 54%" : "30% 58%";
   return (
     <div
       className="absolute inset-0"

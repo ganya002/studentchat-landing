@@ -95,7 +95,7 @@ export function WaitlistForm({ id, className }: { id?: string; className?: strin
             <label htmlFor={inputId} className="sr-only">
               E-post eller mobilnummer
             </label>
-            <div className="flex w-full max-w-[460px] flex-col gap-2 sm:flex-row sm:rounded-full sm:bg-black/70 sm:p-1.5 sm:ring-1 sm:ring-white/12 sm:focus-within:ring-white/25">
+            <div className="flex w-full max-w-[460px] flex-col gap-2 sm:flex-row sm:rounded-full sm:bg-black/88 sm:p-1.5 sm:ring-1 sm:ring-white/12 sm:focus-within:ring-white/25">
               <input
                 id={inputId}
                 name="contact"
@@ -106,7 +106,7 @@ export function WaitlistForm({ id, className }: { id?: string; className?: strin
                 aria-invalid={state.status === "error"}
                 aria-describedby={noteId}
                 onChange={() => state.status === "error" && setState({ status: "idle" })}
-                className="h-12 w-full min-w-0 rounded-full sm:flex-1 bg-black/70 px-5 text-[16px] text-foreground ring-1 ring-white/12 placeholder:text-[#a3a3b0] focus:outline-none focus-visible:outline-none sm:h-11 sm:bg-transparent sm:px-4 sm:ring-0"
+                className="h-12 w-full min-w-0 rounded-full sm:flex-1 bg-black/88 px-5 text-[16px] text-foreground ring-1 ring-white/12 placeholder:text-[#a3a3b0] focus:outline-none focus-visible:outline-none sm:h-11 sm:bg-transparent sm:px-4 sm:ring-0"
               />
               <button
                 type="submit"

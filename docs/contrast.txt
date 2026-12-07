@@ -29,3 +29,6 @@ The form sits on its own black input and amber button. Lighthouse accessibility 
 
 ## v3.1: Doto headline (white, dots) with the same halo, pixels within 4px of the dots
 lg-1024 min 7.65 · desktop 1440 min 8.02 · wide 1920 min 6.93 · mobile min 19.61
+
+## v3.2: centered Doto headline with a soft scrim behind type+form, pixels within 4px of the dots
+lg-1024 min 17.81 · desktop 1440 min 17.95 · wide 1920 min 17.42 · mobile min 19.61
